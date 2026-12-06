@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Static Hill</title>
+  <meta name="description" content="An abandoned radio station you can explore. Bring headphones.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="frame">
+    <svg id="stage" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet"></svg>
+    <div id="grain"></div>
+    <header id="hud">
+      <span id="roomname"></span>
+      <span>
+        <button id="mute" type="button">sound: on</button>
+        <button id="reset" type="button">start over</button>
+      </span>
+    </header>
+    <footer id="talk">
+      <div id="label"></div>
+      <div id="caption" aria-live="polite"></div>
+    </footer>
+    <section id="intro">
+      <h1>STATIC HILL</h1>
+      <p>An abandoned radio station. Something up there still has power.</p>
+      <button id="enter" type="button">Climb the hill</button>
+      <small>Headphones recommended. Click things.</small>
+    </section>
+  </main>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

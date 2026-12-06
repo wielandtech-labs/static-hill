@@ -1,0 +1,121 @@
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #000;
+  color: #c9cfe8;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  overflow: hidden;
+}
+
+body { display: grid; place-items: center; }
+
+#frame {
+  position: relative;
+  width: min(100vw, 100vh * 16 / 9);
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #04050d;
+}
+
+#stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  font-family: inherit;
+  touch-action: none;
+  user-select: none;
+  transition: opacity .28s;
+}
+#stage.out { opacity: 0; }
+
+/* Scanlines and a vignette over everything. */
+#grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, .16) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, .65) 100%);
+}
+
+.hot { cursor: pointer; outline: none; transition: filter .15s; }
+.hot:hover, .hot:focus-visible { filter: brightness(1.45) drop-shadow(0 0 6px rgba(255, 179, 71, .55)); }
+[data-drag] { cursor: grab; }
+
+.navbg { fill: rgba(5, 6, 13, .8); stroke: #3a4470; stroke-width: 2; }
+.navtx { fill: #c9cfe8; font-size: 22px; }
+
+.tw { animation: tw 4s ease-in-out infinite; }
+.flick { animation: flick 5s steps(1) infinite; }
+.wave { animation: wave 3s linear infinite; transform-box: fill-box; transform-origin: center; }
+.ping { animation: ping .6s ease-out; transform-box: fill-box; transform-origin: center; }
+
+@keyframes tw { 50% { opacity: .25; } }
+@keyframes flick { 0%, 100% { opacity: 1; } 41% { opacity: .35; } 43% { opacity: 1; } 77% { opacity: .5; } 79% { opacity: 1; } }
+@keyframes wave { from { transform: scale(.2); opacity: .9; } to { transform: scale(6); opacity: 0; } }
+@keyframes ping { 30% { transform: scale(2.2); } }
+
+#hud, #talk {
+  position: absolute;
+  left: 0;
+  right: 0;
+  padding: 1.6% 2.2%;
+  pointer-events: none;
+  font-size: clamp(10px, 1.5vw, 18px);
+}
+#hud { top: 0; display: flex; justify-content: space-between; letter-spacing: .2em; text-transform: uppercase; }
+#hud button {
+  pointer-events: auto;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: #8088a8;
+  background: none;
+  border: 0;
+  margin-left: 1.2em;
+  cursor: pointer;
+}
+#hud button:hover, #hud button:focus-visible { color: #ffb347; }
+
+#talk { bottom: 0; text-align: center; padding-left: 22%; padding-right: 22%; }
+#label { min-height: 1.4em; color: #ffb347; letter-spacing: .12em; text-transform: uppercase; font-size: .8em; }
+#caption { min-height: 2.8em; line-height: 1.4; text-shadow: 0 0 8px #000, 0 0 2px #000; opacity: 0; }
+#caption.show { animation: caption 9s forwards; }
+@keyframes caption { 0% { opacity: 0; } 4%, 85% { opacity: 1; } 100% { opacity: 0; } }
+
+#intro {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2em;
+  text-align: center;
+  background: rgba(4, 5, 13, .82);
+  transition: opacity .8s;
+}
+#intro.gone { opacity: 0; pointer-events: none; }
+#intro h1 { margin: 0; font-size: clamp(28px, 7vw, 96px); letter-spacing: .3em; color: #ffb347; text-shadow: 0 0 30px rgba(255, 179, 71, .5); }
+#intro p { margin: 0; max-width: 34em; padding: 0 1em; }
+#intro small { color: #8088a8; }
+#enter {
+  font: inherit;
+  font-size: 1.1em;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: #04050d;
+  background: #ffb347;
+  border: 0;
+  padding: .9em 1.8em;
+  cursor: pointer;
+}
+#enter:hover, #enter:focus-visible { background: #ffd08a; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tw, .flick, .wave, .ping { animation: none; }
+  #stage { transition: none; }
+}
